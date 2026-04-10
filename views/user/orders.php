@@ -33,17 +33,21 @@
                             <div>
                                 <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
                                     <h3 style="font-size: 1.2rem; margin: 0;"><?php echo $order->order_number; ?></h3>
-                                    <?php if($order->status == 'delivered'): ?>
-                                        <span style="background: rgba(16, 185, 129, 0.1); color: var(--clr-success); padding: 0.2rem 0.8rem; border-radius: 20px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase;">Delivered</span>
-                                    <?php else: ?>
-                                        <span style="background: rgba(59, 130, 246, 0.1); color: var(--clr-info); padding: 0.2rem 0.8rem; border-radius: 20px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase;">Processing</span>
-                                    <?php endif; ?>
+                                    <?php 
+                                        $statusClass = 'status-pending';
+                                        if($order->status == 'delivered') $statusClass = 'status-completed';
+                                        if($order->status == 'cancelled') $statusClass = 'status-cancelled';
+                                        if($order->status == 'shipped') $statusClass = 'status-processing';
+                                    ?>
+                                    <span class="status-badge <?php echo $statusClass; ?>" style="font-size: 0.75rem;">
+                                        <?php echo ucfirst($order->status); ?>
+                                    </span>
                                 </div>
-                                <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">Placed on <?php echo date('F j, Y', strtotime($order->date)); ?></p>
+                                <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">Placed on <?php echo date('M d, Y', strtotime($order->created_at)); ?></p>
                             </div>
                             <div style="text-align: right;">
-                                <div style="font-weight: 800; font-size: 1.3rem; color: var(--text-primary); margin-bottom: 0.5rem;">$<?php echo number_format($order->total, 2); ?></div>
-                                <a href="#" style="color: var(--clr-accent); font-weight: 600; font-size: 0.9rem;">View Details <i class="fa-solid fa-arrow-right" style="margin-left: 0.3rem;"></i></a>
+                                <div style="font-weight: 800; font-size: 1.3rem; color: var(--text-primary); margin-bottom: 0.5rem;">$<?php echo number_format($order->total_amount, 2); ?></div>
+                                <a href="#" onclick="alert('Detailed view coming soon')" style="color: var(--clr-accent); font-weight: 600; font-size: 0.9rem;">View Details <i class="fa-solid fa-arrow-right" style="margin-left: 0.3rem;"></i></a>
                             </div>
                         </div>
                     <?php endforeach; ?>

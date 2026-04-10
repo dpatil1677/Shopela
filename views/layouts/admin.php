@@ -55,10 +55,10 @@
             </div>
             
             <ul class="nav-vertical">
-                <li><a href="<?php echo URLROOT; ?>/admin" class="active"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
-                <li><a href="<?php echo URLROOT; ?>/admin/products"><i class="fa-solid fa-box"></i> Products</a></li>
-                <li><a href="<?php echo URLROOT; ?>/admin/orders"><i class="fa-solid fa-cart-arrow-down"></i> Orders</a></li>
-                <li><a href="<?php echo URLROOT; ?>/admin/users"><i class="fa-solid fa-users"></i> Users</a></li>
+                <li><a href="<?php echo URLROOT; ?>/admin" class="<?php echo ($data['title'] == 'Dashboard') ? 'active' : ''; ?>"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+                <li><a href="<?php echo URLROOT; ?>/admin/products" class="<?php echo ($data['title'] == 'Manage Products' || $data['title'] == 'Add New Product' || $data['title'] == 'Edit Product') ? 'active' : ''; ?>"><i class="fa-solid fa-box"></i> Products</a></li>
+                <li><a href="<?php echo URLROOT; ?>/admin/orders" class="<?php echo ($data['title'] == 'Manage Orders' || $data['title'] == 'Order Details') ? 'active' : ''; ?>"><i class="fa-solid fa-cart-arrow-down"></i> Orders</a></li>
+                <li><a href="<?php echo URLROOT; ?>/admin/users" class="<?php echo ($data['title'] == 'Manage Users') ? 'active' : ''; ?>"><i class="fa-solid fa-users"></i> Users</a></li>
                 <li><a href="<?php echo URLROOT; ?>/admin/categories"><i class="fa-solid fa-layer-group"></i> Categories</a></li>
                 <li><a href="<?php echo URLROOT; ?>/admin/settings"><i class="fa-solid fa-gear"></i> Settings</a></li>
                 <li><a href="<?php echo URLROOT; ?>" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Site</a></li>

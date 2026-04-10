@@ -24,13 +24,12 @@ class UserController extends Controller {
     }
 
     public function orders() {
+        $orderModel = $this->model('Order');
+        $orders = $orderModel->getOrdersByUser($_SESSION['user_id']);
+
         $data = [
             'title' => 'My Orders | Shoepla',
-            // Dummy orders
-            'orders' => [
-                (object)['order_number' => 'SHP-10023', 'date' => '2026-03-25', 'total' => 295.50, 'status' => 'delivered'],
-                (object)['order_number' => 'SHP-10492', 'date' => '2026-03-29', 'total' => 140.00, 'status' => 'processing']
-            ]
+            'orders' => $orders
         ];
 
         $this->view('user/orders', $data);
